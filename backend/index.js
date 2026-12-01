@@ -5,6 +5,7 @@ const main = require("./lib/db")
 const {clerkMiddleware} = require("@clerk/express")
 const cors = require("cors")
 const path = require("path")
+const job = require("./lib/cron")
 dotenv.config()
 
 
@@ -19,7 +20,7 @@ app.use(cors())
 
 
 console.log(process.env.DB_URL)
-app.get("/ab",(req,res)=>{
+app.get("/health",(req,res)=>{
     res.send("hi")
 })
 
@@ -34,3 +35,7 @@ if(process.env.NODE_ENV === "production"){
 main()
 
 app.listen(3000,()=>console.log("server is up and running on port 3k"))
+
+if(process.env,NODE_ENV ==="production"){
+    job.start()
+}
