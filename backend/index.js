@@ -19,6 +19,9 @@ app.use(cors())
 
 
 console.log(process.env.DB_URL)
+app.get("/ab",(req,res)=>{
+    res.send("hi")
+})
 
 app.use(express.static(path.join(__dirname,"../frontend/dist")))
 if(process.env.NODE_ENV === "production"){
