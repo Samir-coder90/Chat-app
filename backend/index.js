@@ -4,7 +4,6 @@ const User = require("./models/user.model")
 const main = require("./lib/db")
 const {clerkMiddleware} = require("@clerk/express")
 const cors = require("cors")
-const fs = require("fs")
 const path = require("path")
 dotenv.config()
 
@@ -22,15 +21,12 @@ app.use(cors())
 
 console.log(process.env.DB_URL)
 
-if(fs.existsSync(publicDir)){
-    app.use(express.static(publicDir))
-
-    app.get("/{*any}",(req,res,next)=>{
-        res.sendFile(path.json(publicDir,"index.html"),(err)=>next(err))
-        
+app.use(express.static(path.json(__dirname,"../frontend/dist")))
+if(process.env.NODE_ENV === "production"){
+    app.get("/{*splat}",(req,res)=>{
+        res.sendFile(path.json(__dirname,"../frontend","dist","index.html"))
     })
 }
-
 
 
 main()
