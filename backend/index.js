@@ -36,6 +36,6 @@ main()
 
 app.listen(3000,()=>console.log("server is up and running on port 3k"))
 
-if(process.env,NODE_ENV ==="production"){
+if(process.env.NODE_ENV ==="production"){
     job.start()
 }
