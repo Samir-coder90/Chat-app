@@ -12,12 +12,9 @@ dotenv.config()
 
 
 const app = express()
-app.use(express.static(path.join(__dirname,"../frontend/dist")))
-if(process.env.NODE_ENV === "production"){
-    app.get("/{*splat}",(req,res)=>{
-        res.sendFile(path.join(__dirname,"../frontend","dist","index.html"))
-    })
-}
+
+app.use("/api/webhooks/clerk",express.raw({type:"application/json"}),clerkWebhook)
+
 
 app.use("/api/webhooks/clerk",express.raw({type:"application/json"}),clerkWebhook)
 
@@ -25,7 +22,12 @@ app.use(clerkMiddleware())
 app.use(express.json());
 app.use(cors())
 //it is important to not parse the datat from webhooks eevent data
-
+app.use(express.static(path.join(__dirname,"../frontend/dist")))
+if(process.env.NODE_ENV === "production"){
+    app.get("/{*splat}",(req,res)=>{
+        res.sendFile(path.join(__dirname,"../frontend","dist","index.html"))
+    })
+}
 
 
 console.log(process.env.DB_URL)
