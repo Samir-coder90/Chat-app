@@ -1,6 +1,7 @@
 const express = require("express")
 const User = require("../models/user.model.js")
 const {verifywebhook} = require("@clerk/backend/webhooks")
+const router = express.Router()
 
 router.post("/", async (req, res) => {
   try {
