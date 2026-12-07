@@ -8,16 +8,16 @@ const cors = require("cors")
 const path = require("path")
 const job = require("./lib/cron")
 dotenv.config()
+
+
+
+const app = express()
 app.use(express.static(path.join(__dirname,"../frontend/dist")))
 if(process.env.NODE_ENV === "production"){
     app.get("/{*splat}",(req,res)=>{
         res.sendFile(path.join(__dirname,"../frontend","dist","index.html"))
     })
 }
-
-
-const app = express()
-
 
 
 
