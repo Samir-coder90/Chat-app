@@ -19,13 +19,13 @@ if(process.env.NODE_ENV === "production"){
     })
 }
 
-
+app.use("/api/webhooks/clerk",express.raw({type:"application/json"}),clerkWebhook)
 
 app.use(clerkMiddleware())
 app.use(express.json());
 app.use(cors())
 //it is important to not parse the datat from webhooks eevent data
-app.use("/api/webhooks/clerk",express.raw({type:"application/json"}),clerkWebhook)
+
 
 
 console.log(process.env.DB_URL)
